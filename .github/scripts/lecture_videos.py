@@ -9,7 +9,10 @@ lecture-video/lecture-NN-<youtube id> that adds the video as that lecture's
 "video_url" in data/schedule.json, and opens a PR:
 
   * Title says "Lecture N": with AUTO_MERGE=true the PR is merged right away
-    and the site redeploys (unless another open PR already targets lecture N).
+    and the site redeploys (unless another open PR already targets that
+    lecture). Stanford Online doesn't count guest lectures when numbering, so
+    "Lecture N" is the Nth lecture without "speakers" in the schedule, which
+    can be a later lecture than the site's (and slides') Lecture N.
   * No lecture number, but the title names a guest speaker from the schedule:
     the PR stays open for review. The staging preview
     (https://cs329z.stanford.edu/staging/) shows main plus every open
@@ -137,12 +140,14 @@ def add_video_url(text, lecture, url):
 
 def pick_lecture(video, lectures, taken):
     """(index, guessed) of the lecture a video belongs to, or None. Uses "Lecture N"
-    from the title; without one, guesses a guest lecture with no video and no
-    pending PR whose speaker is named in the title."""
+    from the title, counting only regular lectures (no "speakers") the way
+    Stanford Online does; without one, guesses a guest lecture with no video and
+    no pending PR whose speaker is named in the title."""
     m = LECTURE_RE.search(video["title"])
     if m:
         n = int(m.group(1))
-        return (n - 1, False) if 1 <= n <= len(lectures) else None
+        regular = [i for i, lec in enumerate(lectures) if not lec.get("speakers")]
+        return (regular[n - 1], False) if 1 <= n <= len(regular) else None
     title = video["title"].lower()
     named = [i for i, lec in enumerate(lectures)
              if not lec.get("video_url") and i not in taken
@@ -184,9 +189,10 @@ def pr_body(video, lec, n, guessed, merged=False, preview_ok=True):
         f"This adds it as the **Video** link for **Lecture {n}: {lec['title']}** ({lec['date']}).",
     ]
     if merged:
-        parts.append(f"Merged automatically because the video title says \"Lecture {n}\". It will be "
-                     f"live on {SITE_URL} in a couple of minutes. If it's wrong, use the **Revert** "
-                     "button on this PR.")
+        parts.append("Merged automatically because the video title gives the lecture number "
+                     "(Stanford Online's numbering skips guest lectures, so it can be lower than "
+                     f"the site's). It will be live on {SITE_URL} in a couple of minutes. If it's "
+                     "wrong, use the **Revert** button on this PR.")
     else:
         if guessed:
             parts.append("> [!WARNING]\n> The video title has no lecture number, so this lecture was "
