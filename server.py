@@ -128,6 +128,24 @@ def project():
     return render_template("project.html", project=section("project"))
 
 
+@app.route("/hw2-submissions/")
+def hw2_submissions():
+    """All Assignment 2 tasks. Password-gated; data comes from static/hw2/data.enc."""
+    return render_template("hw2_submissions.html")
+
+
+@app.route("/hw2-peer-review/")
+def hw2_peer_review():
+    """Each student's three assigned peer reviews, looked up by SUNet ID."""
+    return render_template("hw2_peer_review.html")
+
+
+@app.route("/hw2-submissions/task/")
+def hw2_task():
+    """One task (?id=...): file browser, report, and trajectories, fetched from GitHub."""
+    return render_template("hw2_task.html")
+
+
 @app.route("/office_hours.html")
 def office_hours():
     """Keep old bookmarks working after office hours moved under Logistics."""

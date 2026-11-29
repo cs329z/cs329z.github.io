@@ -254,3 +254,60 @@ h4 { font-size: 15px; font-weight: bold; font-style: italic; margin-top: 18px; }
 }
 .info-tip:hover::after, .info-tip:focus::after,
 .info-tip:hover::before, .info-tip:focus::before { opacity: 1; visibility: visible; }
+
+/* Assignment 2 peer review pages (/hw2-submissions/, /hw2-peer-review/) */
+.hw2-form { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.hw2-input { padding: 6px 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 4px; min-width: 260px; }
+.hw2-button { padding: 6px 14px; font-size: 15px; color: #fff; background: #8c1515; border: 0; border-radius: 4px; cursor: pointer; }
+.hw2-button:disabled { opacity: .6; cursor: wait; }
+.hw2-error { color: #8c1515; font-weight: bold; }
+.hw2-muted { color: #777; font-size: 13px; }
+.hw2-nowrap { white-space: nowrap; }
+.hw2-links { white-space: nowrap; }
+.hw2-table strong { overflow-wrap: anywhere; }
+.hw2-table .hw2-col-task { width: 15%; }   /* Task : Description is about 15 : 85 */
+.hw2-table .hw2-col-assets, .hw2-table .hw2-col-num { width: 1%; white-space: nowrap; }
+.hw2-table tr.hw2-highlight td { background-color: #fff8dc; }
+#hw2-app > .hw2-input { display: block; width: 100%; box-sizing: border-box; margin: 12px 0 4px; }  /* full-width task search */
+.hw2-wide { max-width: 1400px; }
+.hw2-task-header h2 { margin: 4px 0 8px; overflow-wrap: anywhere; }
+.hw2-tabs { display: flex; gap: 4px; margin: 16px 0 0; border-bottom: 1px solid #ddd; }
+.hw2-tab { padding: 8px 14px; font-size: 14px; background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0; cursor: pointer; color: #555; margin-bottom: -1px; }
+.hw2-tab.is-active { color: #8c1515; font-weight: bold; border-color: #ddd; background: #fff; }
+.hw2-files, .hw2-runs { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; padding-top: 12px; }
+.hw2-files[hidden], .hw2-runs[hidden] { display: none; }
+.hw2-tree { max-height: 78vh; overflow: auto; font-size: 13px; border-right: 1px solid #eee; padding-right: 8px; }
+.hw2-tree ul { list-style: none; margin: 0; padding-left: 14px; }
+.hw2-tree > ul { padding-left: 0; }
+.hw2-tree li.hw2-dir > ul { display: none; }
+.hw2-tree li.hw2-dir.is-open > ul { display: block; }
+.hw2-tree-dir, .hw2-tree-file { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 2px 4px; cursor: pointer; font: inherit; color: #333; overflow-wrap: anywhere; border-radius: 3px; }
+.hw2-tree-dir { font-weight: bold; }
+.hw2-tree-dir::before { content: "▸ "; color: #999; }
+.hw2-dir.is-open > .hw2-tree-dir::before { content: "▾ "; }
+.hw2-tree-file:hover, .hw2-tree-dir:hover { background: #f3f3f3; }
+.hw2-tree-file.is-selected { background: #8c1515; color: #fff; }
+.hw2-viewer, .hw2-run-view { min-width: 0; }
+.hw2-viewer-head { padding: 6px 0 8px; border-bottom: 1px solid #eee; margin-bottom: 8px; overflow-wrap: anywhere; }
+.hw2-code, .hw2-cmd, .hw2-prose { margin: 0; padding: 10px; font-size: 12.5px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: 4px; }
+.hw2-code { background: #f7f7f7; border: 1px solid #eee; max-height: 78vh; overflow: auto; }
+.hw2-cmd { background: #1e1e1e; color: #e8e8e8; margin-top: 8px; }
+.hw2-prose { font-family: inherit; font-size: 14px; padding: 4px 0; }
+.hw2-output { max-height: none; margin-top: 4px; }
+.hw2-pdf { width: 100%; height: 80vh; border: 1px solid #ddd; }
+.hw2-image { max-width: 100%; border: 1px solid #eee; }
+.hw2-run-list { display: flex; flex-direction: column; gap: 6px; }
+.hw2-run-btn { display: flex; justify-content: space-between; padding: 8px 10px; background: #fff; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; font-size: 14px; }
+.hw2-run-btn.is-active { border-color: #8c1515; box-shadow: inset 3px 0 0 #8c1515; }
+.hw2-pass { color: #1a7f37; font-weight: bold; }
+.hw2-fail { color: #8c1515; }
+.hw2-step { border: 1px solid #e5e5e5; border-radius: 4px; padding: 8px 12px; margin-bottom: 10px; }
+.hw2-step-system, .hw2-step-user { background: #fafafa; }
+.hw2-step-head { font-size: 12px; color: #888; font-weight: bold; text-transform: uppercase; letter-spacing: .04em; }
+.hw2-step details summary, .hw2-verifier summary { cursor: pointer; color: #555; font-size: 13px; }
+.hw2-verifier { margin-bottom: 12px; }
+.hw2-more { margin: 4px 0; font-size: 12px; background: none; border: 0; color: #8c1515; cursor: pointer; padding: 0; }
+@media (max-width: 800px) {
+  .hw2-files, .hw2-runs { grid-template-columns: 1fr; }
+  .hw2-tree { max-height: 30vh; border-right: 0; }
+}

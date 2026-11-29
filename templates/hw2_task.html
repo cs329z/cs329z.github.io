@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Assignment 2 Task | Stanford CS329Z{% endblock %}
+{% block description %}One Assignment 2 task: its files, report, and model-run trajectories.{% endblock %}
+{% block canonical %}https://cs329z.stanford.edu/hw2-submissions/task/{% endblock %}
+
+{% block content %}
+{% include "_course_header.html" %}
+
+<div class="container sec hw2-wide">
+  <div id="hw2-app" data-page="task" data-task-page="{{ url_for('hw2_task') }}" data-src="{{ url_for('static', filename='hw2/data.enc') }}">
+    <noscript>This page needs JavaScript.</noscript>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='hw2/hw2.js') }}?v={{ asset_version }}"></script>
+{% endblock %}

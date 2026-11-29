@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Assignment 2 Submissions | Stanford CS329Z{% endblock %}
+{% block description %}Evaluation tasks built by CS329Z students for Assignment 2.{% endblock %}
+{% block canonical %}https://cs329z.stanford.edu/hw2-submissions/{% endblock %}
+
+{% block content %}
+{% include "_course_header.html" %}
+
+<div class="container sec">
+  <h2>Assignment 2 Submissions</h2>
+  <p>
+    Every task submitted for Assignment 2, anonymized. Open a task to browse its files, read its report, and step through
+    the five Gemini trajectories in the page, or download it as a zip: the task folder as submitted,
+    with instructions, environment, verifier, oracle solution, <code>report.pdf</code>, and the oracle
+    and Gemini run artifacts. Your three assigned reviews are on the
+    <a href="{{ url_for('hw2_peer_review') }}">peer review page</a>.
+  </p>
+  <div id="hw2-app" data-task-page="{{ url_for('hw2_task') }}" data-page="submissions" data-src="{{ url_for('static', filename='hw2/data.enc') }}">
+    <noscript>This page needs JavaScript.</noscript>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='hw2/hw2.js') }}?v={{ asset_version }}"></script>
+{% endblock %}

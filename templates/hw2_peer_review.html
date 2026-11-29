@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Assignment 2 Peer Review | Stanford CS329Z{% endblock %}
+{% block description %}Assignment 2 peer review assignments for CS329Z students.{% endblock %}
+{% block canonical %}https://cs329z.stanford.edu/hw2-peer-review/{% endblock %}
+
+{% block content %}
+{% include "_course_header.html" %}
+
+<div class="container sec">
+  <h2>Assignment 2 Peer Review</h2>
+  <p>
+    Enter your SUNet ID to see the three tasks assigned to you. For each one, open the task,
+    read its instructions and report, inspect its environment, verifier, and oracle, and examine
+    the five Gemini trajectories. Then fill out one review in <code>writeup/5_peer_review/</code>.
+    Submit all three reviews as one <code>peer_review.pdf</code> to the Peer Review assignment on
+    Gradescope by <strong>Wednesday, Dec. 2</strong>. All tasks are on the
+    <a href="{{ url_for('hw2_submissions') }}">submissions page</a>.
+  </p>
+  <div id="hw2-app" data-task-page="{{ url_for('hw2_task') }}" data-page="peer-review" data-src="{{ url_for('static', filename='hw2/data.enc') }}">
+    <noscript>This page needs JavaScript.</noscript>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='hw2/hw2.js') }}?v={{ asset_version }}"></script>
+{% endblock %}
