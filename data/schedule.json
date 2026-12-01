@@ -267,6 +267,7 @@
           {"name": "Alexander Wettig", "url": "https://codecreator.github.io"}
         ],
         "description": "Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond.",
+        "video_url": "https://youtu.be/heiGKFgvJvk",
         "readings": [
           {"text": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).", "url": "https://arxiv.org/abs/2310.06770"}
         ],
