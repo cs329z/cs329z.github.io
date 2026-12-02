@@ -267,6 +267,7 @@
           {"name": "Alexander Wettig", "url": "https://codecreator.github.io"}
         ],
         "description": "Carlos Jimenez and Alexander Wettig (Anthropic), creators of SWE-bench, on the evolution and future of evaluations for coding capabilities and beyond.",
+        "video_url": "https://youtu.be/heiGKFgvJvk",
         "readings": [
           {"text": "Jimenez et al. \"SWE-bench: Can Language Models Resolve Real-World GitHub Issues?\" ICLR (2024).", "url": "https://arxiv.org/abs/2310.06770"}
         ],
@@ -278,6 +279,7 @@
         "theme": "Safety",
         "description": "Privacy risks of tool access, prompt injection (including indirect injection), red-teaming, sandboxing and permission models, output guardrails, liability considerations, responsible deployment, and human-in-the-loop patterns.",
         "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture17.pdf",
+        "video_url": "https://youtu.be/svGRZtwuUs4",
         "readings": [
           {"text": "Shao et al. \"PrivacyLens: Evaluating Privacy Norm Awareness of LMs in Action.\" NeurIPS D&B (2024).", "url": "https://arxiv.org/abs/2409.00138"},
           {"text": "Zhang & Yang. \"Searching for Privacy Risks in LLM Agents via Simulation.\" arXiv (2025).", "url": "https://arxiv.org/abs/2508.10880"},
