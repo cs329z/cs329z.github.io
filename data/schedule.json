@@ -321,6 +321,7 @@
         "theme": "Coding Agents & Proactive Agents",
         "description": "How coding agents work end to end: the SWE-agent, Claude Code, and OpenHands architectures, scaffolds as design decisions, SWE-bench and the 4-tuple framework in practice, and the future of software development with agents.",
         "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture18.pdf",
+        "video_url": "https://youtu.be/kx6314HoVPI",
         "readings": [
           {"text": "Yang et al. \"SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering.\" NeurIPS (2024).", "url": "https://arxiv.org/abs/2405.15793"},
           {"text": "Wang et al. \"OpenHands: An Open Platform for AI Software Developers.\" ICLR (2025).", "url": "https://arxiv.org/abs/2407.16741"}
