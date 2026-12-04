@@ -337,6 +337,7 @@
         "theme": "Coding Agents & Proactive Agents",
         "description": "From reactive to proactive, personal agents: General User Models (GUM), Next Action Prediction, open-source proactive personal agents, privacy and trust implications, and when agents should initiate vs. wait (mixed initiative).",
         "slides_url": "https://web.stanford.edu/class/cs329z/slides/lecture19.pdf",
+        "video_url": "https://youtu.be/qGPH0rxoBwE",
         "readings": [
           {"text": "Shaikh et al. \"Creating General User Models from Computer Use.\" UIST (2025).", "url": "https://arxiv.org/abs/2505.10831"}
         ],
