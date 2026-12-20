@@ -19,6 +19,7 @@ Everything you'd normally change lives in plain data / markdown files:
 | Lecture slides | add a `"slides_url": "https://…"` link to the lecture in `data/schedule.json` |
 | Lecture video | add a `"video_url": "https://…"` link to the lecture in `data/schedule.json` (renders as a "Video" button next to "Slides") |
 | Assignment & project deadlines | `data/deadlines.json` |
+| Student paper videos (the **Paper Videos** tab) | `data/paper_videos.json`; see [below](#student-paper-videos) |
 | Welcome blurb | `pages/welcome.md` |
 | Temporary site-wide notice | `pages/announcement.md` (set `expires:` to auto-hide; delete the file to remove it) |
 | Assignments & grading | `pages/coursework.md` |
@@ -26,6 +27,30 @@ Everything you'd normally change lives in plain data / markdown files:
 | Logistics (info, office hours, prerequisites, honor code, accommodations) | `pages/logistics.md` |
 | Look & feel | `static/css/main.css` |
 | Logos / headshots | `static/images/` (referenced by name from `data/staff.json`) |
+
+### Student paper videos
+
+The **Paper Videos** tab (`/paper-videos.html`) is a gallery of the paper
+videos students agreed to share on the "CS329Z Request to Publish Paper Video"
+form. To add one, copy the student's row from the form responses into
+`data/paper_videos.json`:
+
+```json
+  {
+    "paper": "Title of the paper they presented",
+    "presenter": "First Last",
+    "video_url": "https://youtu.be/…"
+  },
+```
+
+Paste the link exactly as the student gave it. YouTube links (`youtu.be/…`,
+`youtube.com/watch?v=…`, Shorts) and Google Drive links (`drive.google.com/file/d/…`)
+get a thumbnail and play in a pop-up on the page. Drive videos need link
+sharing set to "Anyone with the link" and show a plain red tile instead of a
+thumbnail. Any other link opens in a new tab. Leave `"paper"` empty if you
+don't know the title and the card says "Paper Video". Cards appear in file
+order, which is currently alphabetical by last name. To take a video down,
+delete its entry.
 
 The page layouts live in `templates/index.html`,
 `templates/logistics.html`, and `templates/project.html`; the shared shell

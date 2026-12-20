@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Paper Videos | Stanford CS329Z{% endblock %}
+{% block description %}Paper videos by Stanford CS329Z students: short talks on recent research in AI agents.{% endblock %}
+{% block canonical %}https://cs329z.stanford.edu/paper-videos.html{% endblock %}
+
+{% block content %}
+{% include "_course_header.html" %}
+
+<div class="container sec" id="paper-videos">
+  <h2>Student Paper Videos</h2>
+  <p>
+    For the Paper Video assignment, each CS329Z student chose a recent paper on AI agents and recorded a
+    10–15 minute talk about it. These students agreed to share their videos here.
+  </p>
+
+  <ul class="video-gallery">
+    {% for v in videos %}
+    {% set title = v.paper or "Paper Video" %}
+    <li class="video-card">
+      <a class="video-card-link" href="{{ v.video_url }}" target="_blank" rel="noopener"
+         {% if v.embed %}data-embed="{{ v.embed }}"{% endif %}
+         data-title="{{ title }}" data-presenter="{{ v.presenter }}">
+        <span class="video-thumb{% if not v.thumb %} video-thumb-blank{% endif %}">
+          {% if v.thumb %}<img src="{{ v.thumb }}" alt="" loading="lazy">{% endif %}
+          <span class="video-play" aria-hidden="true"></span>
+        </span>
+        <span class="video-title">{{ title }}</span>
+        <span class="video-presenter">{{ v.presenter }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title">
+  <div class="video-modal-inner">
+    <button type="button" class="video-modal-close" aria-label="Close video">&times;</button>
+    <div class="video-frame"></div>
+    <div class="video-modal-caption">
+      <div>
+        <div class="video-modal-title" id="video-modal-title"></div>
+        <div class="video-modal-presenter"></div>
+      </div>
+      <a class="video-modal-open" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Play videos in a lightbox. Without JavaScript (or for ctrl/cmd-clicks) the
+  // cards are plain links to the video, so nothing is lost.
+  (function () {
+    var modal = document.getElementById('video-modal');
+    if (!modal || typeof modal.showModal !== 'function') return;
+    var frame = modal.querySelector('.video-frame');
+    var titleEl = modal.querySelector('.video-modal-title');
+    var presenterEl = modal.querySelector('.video-modal-presenter');
+    var openLink = modal.querySelector('.video-modal-open');
+    var lastCard = null;
+
+    document.querySelectorAll('.video-card-link[data-embed]').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        lastCard = card;
+        var iframe = document.createElement('iframe');
+        iframe.src = card.dataset.embed;
+        iframe.title = card.dataset.title;
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        frame.replaceChildren(iframe);
+        titleEl.textContent = card.dataset.title;
+        presenterEl.textContent = card.dataset.presenter;
+        openLink.href = card.href;
+        modal.showModal();
+      });
+    });
+
+    modal.querySelector('.video-modal-close').addEventListener('click', function () { modal.close(); });
+    // A click on the dimmed backdrop lands on the <dialog> itself.
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+    modal.addEventListener('close', function () {
+      frame.replaceChildren();          // stops playback
+      if (lastCard) lastCard.focus();
+    });
+  })();
+</script>
+{% endblock %}

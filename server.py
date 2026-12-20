@@ -6,6 +6,7 @@ Content lives in editable source files, rendered by Jinja2 templates:
     data/staff.json       instructors / course staff
     data/schedule.json    weekly lectures + readings
     data/deadlines.json   assignment & project deadlines
+    data/paper_videos.json student paper videos shared with permission
     pages/*.md            prose sections (welcome, coursework, project, logistics)
 
 Run locally:   uv run python server.py         (serves http://localhost:5001)
@@ -16,6 +17,7 @@ import json
 import os
 import sys
 from datetime import datetime, time, timedelta, timezone
+from urllib.parse import parse_qs, urlparse
 
 try:
     from zoneinfo import ZoneInfo
@@ -126,6 +128,40 @@ def logistics():
 @app.route("/project.html")
 def project():
     return render_template("project.html", project=section("project"))
+
+
+def video_embed(url):
+    """Embed URL and thumbnail for a YouTube or Google Drive share link.
+
+    Anything else gets neither, and its card just links out to the video.
+    """
+    parsed = urlparse(url.strip())
+    host = parsed.netloc.lower().removeprefix("www.").removeprefix("m.")
+    path = [p for p in parsed.path.split("/") if p]
+    yt_id = None
+    if host == "youtu.be" and path:
+        yt_id = path[0]
+    elif host.endswith("youtube.com"):
+        if path[:1] == ["watch"]:
+            yt_id = parse_qs(parsed.query).get("v", [None])[0]
+        elif len(path) > 1 and path[0] in ("embed", "shorts", "live"):
+            yt_id = path[1]
+    if yt_id:
+        return {
+            "embed": f"https://www.youtube-nocookie.com/embed/{yt_id}?autoplay=1&rel=0",
+            "thumb": f"https://i.ytimg.com/vi/{yt_id}/hqdefault.jpg",
+        }
+    if host == "drive.google.com" and len(path) > 2 and path[:2] == ["file", "d"]:
+        # Drive has no usable public thumbnail, so the card shows a placeholder.
+        return {"embed": f"https://drive.google.com/file/d/{path[2]}/preview", "thumb": None}
+    return {"embed": None, "thumb": None}
+
+
+@app.route("/paper-videos.html")
+def paper_videos():
+    """Student paper videos, shared with permission (data/paper_videos.json)."""
+    videos = [dict(v, **video_embed(v["video_url"])) for v in load_json("paper_videos.json")]
+    return render_template("paper_videos.html", videos=videos)
 
 
 @app.route("/hw2-submissions/")

@@ -1,0 +1,72 @@
+[
+  {
+    "paper": "Context Language Models",
+    "presenter": "Minxuan Cao",
+    "video_url": "https://youtu.be/jtp9G5dfpXw"
+  },
+  {
+    "paper": "Defeating Prompt Injections by Design",
+    "presenter": "Simon Casper",
+    "video_url": "https://youtu.be/Soe4YVhD6kg"
+  },
+  {
+    "paper": "SparkMe: Adaptive Semi-Structured Interviewing for Qualitative Insight Discovery",
+    "presenter": "Lea Chen",
+    "video_url": "https://www.youtube.com/watch?v=at8wk7XTt4c"
+  },
+  {
+    "paper": "Sherpa: Teaching LLMs to Teach Adaptively",
+    "presenter": "Francois Chesnay",
+    "video_url": "https://youtu.be/jUMnju5R5Pc"
+  },
+  {
+    "paper": "GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning",
+    "presenter": "Velissarios Christodoulou",
+    "video_url": "https://youtu.be/Zywt2oOPobk"
+  },
+  {
+    "paper": "Harness²: Recursive Agent Harnessing for an Open World",
+    "presenter": "Srijit Ghosh",
+    "video_url": "https://www.youtube.com/watch?v=Xu4zoIHA1SA"
+  },
+  {
+    "paper": "From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents",
+    "presenter": "Sam Goncalves",
+    "video_url": "https://youtu.be/REns_mmifZE"
+  },
+  {
+    "paper": "",
+    "presenter": "Rydham Goyal",
+    "video_url": "https://drive.google.com/file/d/1ZkMwXkPBaDE0b5WbKzJFmaTEFIWVuTgL/view"
+  },
+  {
+    "paper": "One-Sided Verification Under Limited Expert Review",
+    "presenter": "Xinrui Jiang",
+    "video_url": "https://youtu.be/ldKoEnAebRM"
+  },
+  {
+    "paper": "Defeating Prompt Injections by Design",
+    "presenter": "Isaac Kan",
+    "video_url": "https://youtu.be/vjWIz2SQa8M"
+  },
+  {
+    "paper": "AgentClinic: A Multimodal Agent Benchmark to Evaluate AI in Simulated Clinical Environments",
+    "presenter": "Matthew Kim",
+    "video_url": "https://youtu.be/wMKP5E1oKS8"
+  },
+  {
+    "paper": "Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement",
+    "presenter": "Mohammad Shoaib Lari",
+    "video_url": "https://www.youtube.com/watch?v=iBd7sPjKrcU"
+  },
+  {
+    "paper": "INTIMA: A Benchmark for Human-AI Companionship Behavior",
+    "presenter": "Daisy Wang",
+    "video_url": "https://www.youtube.com/watch?v=vRx2fj9CGTY"
+  },
+  {
+    "paper": "FlashProve: An Open-Source Library for Provable Inference",
+    "presenter": "Chenchen Zhao",
+    "video_url": "https://www.youtube.com/watch?v=NYI264lSiRU"
+  }
+]
